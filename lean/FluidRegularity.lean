@@ -112,19 +112,23 @@ def EnergyInequality (d : NSData) : Prop :=
 def DissipationForm (d : NSData) : Prop :=
   d.dissipation = 2 * d.nu * d.gradIntegral
 
-/-- A Serrin pair: exponents p and q with 2 / p + 3 / q = 1.
-The Serrin condition asks for the solution in the mixed norm
-class of such a pair. -/
+/-- A Serrin pair: exponents p and q with 0 < p, 0 < q, and
+2 / p + 3 / q = 1. The Serrin condition asks for the solution
+in the mixed norm class of such a pair. -/
 def SerrinPair (p q : ℝ) : Prop :=
-  2 / p + 3 / q = 1
+  0 < p ∧ 0 < q ∧ 2 / p + 3 / q = 1
 
-/-- The global regularity problem, as a statement. This is the
-statement class of Commons PC-000713. `Admissible d` records
-that the data comes from a smooth, divergence-free, finite
-energy initial datum in three dimensions. The statement says
-each admissible datum has a global recorded solution that
-obeys the energy inequality. This file does not prove this
-statement. The problem is open in mathematics. Source:
+/-- The recorded energy form of the global regularity
+problem, as a statement. This is the statement class of
+Commons PC-000713, with the wording in this paragraph
+attached. `Admissible d` records that the data comes from a
+smooth, divergence-free, finite energy initial datum in
+three dimensions. The statement says each admissible datum
+obeys the Leray energy inequality. The Clay statement
+(Fefferman 2000) asks for smooth solutions for all time.
+This file does not state smoothness. The energy inequality
+itself is Leray 1934, proved mathematics, not the open
+problem. This file does not prove this statement. Source:
 Fefferman, Existence and smoothness of the Navier-Stokes
 equations, Clay Millennium problem statement, 2000; Leray,
 Acta Math. 63 (1934). -/
@@ -132,38 +136,50 @@ def GlobalRegularityStatement (Admissible : NSData → Prop) :
     Prop :=
   ∀ d : NSData, Admissible d → EnergyInequality d
 
-/-- The Serrin criterion, as a statement. This is the statement
-class of Commons PC-000717. `Admissible d` records a Leray weak
-solution, and `Regular d` records that the solution is smooth
-on the interval. The statement says a solution in a Serrin
-class is regular. This file does not prove this statement.
-Source: Serrin, On the interior regularity of weak solutions
-of the Navier-Stokes equations, Arch. Rational Mech. Anal. 9
-(1962); Prodi (1959). -/
+/-- The Serrin criterion, in recorded form, as a statement.
+This is the statement class of Commons PC-000717.
+`Admissible d` records a Leray weak solution, and `Regular d`
+records that the solution is smooth on the interval. The
+statement says a solution whose recorded exponents form a
+Serrin pair is regular. Membership of a solution in the
+mixed norm class is not recorded in `NSData`, and that step
+is a GAP step (GAP item G3). This file does not prove this
+statement. Source: Serrin, On the interior regularity of
+weak solutions of the Navier-Stokes equations, Arch.
+Rational Mech. Anal. 9 (1962); Prodi (1959). -/
 def SerrinCriterionStatement (Admissible Regular : NSData →
     Prop) : Prop :=
   ∀ d : NSData, Admissible d → SerrinPair d.serrinP d.serrinQ →
     Regular d
 
-/-- The Caffarelli-Kohn-Nirenberg partial regularity bound, as
-a statement. `Admissible d` records a suitable weak solution.
-The statement says the Hausdorff dimension of its singular set
-is at most 1. This file does not prove this statement. Source:
-Caffarelli, Kohn, and Nirenberg, Partial regularity of
-suitable weak solutions of the Navier-Stokes equations, Comm.
-Pure Appl. Math. 35 (1982), Main Theorem. -/
+/-- A recorded consequence form of the
+Caffarelli-Kohn-Nirenberg partial regularity result, as a
+statement. `Admissible d` records a suitable weak solution.
+The statement says the dimension bound recorded for its
+singular set, `singularDim`, is at most 1. This file labels
+that bound a recorded consequence form. It does not name it
+the CKN Main Theorem itself. This file does not prove this
+statement. Source: Caffarelli, Kohn, and Nirenberg, Partial
+regularity of suitable weak solutions of the Navier-Stokes
+equations, Comm. Pure Appl. Math. 35 (1982). -/
 def CKNStatement (Admissible : NSData → Prop) : Prop :=
   ∀ d : NSData, Admissible d → d.singularDim ≤ 1
 
-/-- The Liouville statement for ancient solutions, as a
-statement. This is the statement class of Commons PC-000726.
-`Admissible d` records an ancient solution, one that exists for
-all negative time, with bounded energy in the stated class.
-The statement says its constant gradient level is zero, so the
-solution is constant in space. This file does not prove this
-statement. Source: Koch, Nadirashvili, Seregin, and Sverak,
-Liouville theorems for the Navier-Stokes equations and
-applications, Acta Math. 203 (2009). -/
+/-- The Liouville statement for ancient solutions, in
+recorded form, as a statement. This is the statement class
+of Commons PC-000726. `Admissible d` records an ancient
+solution, one that exists for all negative time, with
+bounded energy in the stated class. The statement says its
+constant gradient level is zero, so the solution is constant
+in space. This file states the recorded form over the stated
+bounded-energy class. It does not claim to state the KNSS
+theorem. The KNSS source covers bounded ancient solutions
+under its own hypotheses: 2D, or 3D axisymmetric or
+scale-invariant classes. The match of classes is a GAP step
+(GAP item G5). This file does not prove this statement.
+Source: Koch, Nadirashvili, Seregin, and Sverak, Liouville
+theorems for the Navier-Stokes equations and applications,
+Acta Math. 203 (2009). -/
 def LiouvilleStatement (Admissible : NSData → Prop) : Prop :=
   ∀ d : NSData, Admissible d → d.gradLevel = 0
 

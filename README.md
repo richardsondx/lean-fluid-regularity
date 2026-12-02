@@ -46,10 +46,10 @@ Twelve named theorems, all inside the axiom allowlist. Each one depends on exact
 
 Four statements sit in the same file, stated and not proved:
 
-- `GlobalRegularityStatement`: global regularity for 3D Navier-Stokes data classes, the statement class of PC-000713.
-- `SerrinCriterionStatement`: the Serrin criterion, the statement class of PC-000717.
-- `CKNStatement`: the Caffarelli-Kohn-Nirenberg bound, singular set dimension at most 1.
-- `LiouvilleStatement`: the Liouville statement for ancient solutions, the statement class of PC-000726.
+- `GlobalRegularityStatement`: the recorded energy form of the global regularity problem for 3D Navier-Stokes data classes, the statement class of PC-000713. It asserts the Leray energy inequality for admissible data. The Clay statement (Fefferman 2000) asks for smooth solutions for all time; this file does not state smoothness, and the energy inequality itself is Leray 1934, proved mathematics, not the open problem.
+- `SerrinCriterionStatement`: the Serrin criterion in recorded form, the statement class of PC-000717. Membership of a solution in the mixed norm class is not recorded in NSData and is a GAP step.
+- `CKNStatement`: the Caffarelli-Kohn-Nirenberg bound in a recorded consequence form, singular set dimension bound at most 1. This file does not name it the CKN Main Theorem itself.
+- `LiouvilleStatement`: the Liouville statement for ancient solutions in recorded form over the stated bounded-energy class, the statement class of PC-000726. The KNSS source covers bounded ancient solutions under its own hypotheses (2D, or 3D axisymmetric or scale-invariant classes), the match of classes is a GAP step, and this file does not claim to state the KNSS theorem.
 
 Lean exits 0, no sorry, no admit.
 
